@@ -1,0 +1,22 @@
+name: Validate JARVIS
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required project files
+        run: |
+          test -s README.md
+          test -s app/index.html
+          test -s app/style.css
+          test -s app/app.js
+          test -s docs/SHORTCUTS.md
+          test -s docs/PRIVACY.md
+      - name: Check JavaScript syntax
+        run: node --check app/app.js
+      - name: Validate shortcut blueprint JSON
+        run: python -m json.tool shortcuts/blueprints.json > /dev/null
