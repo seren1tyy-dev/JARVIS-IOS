@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050b16"><meta name="description" content="JARVIS — assistant personnel">
+<meta name="theme-color" content="#050505"><meta name="description" content="JARVIS — assistant personnel">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css">
+<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main class="shell">
@@ -21,5 +21,5 @@
 </div></section>
 <section class="section panel memory"><div class="section-head"><h3>MÉMOIRE PERSONNELLE</h3><span id="memoryCount">0 ÉLÉMENT</span></div><p class="muted">Les informations ajoutées ici restent dans le stockage local de ce navigateur.</p><form id="memoryForm"><input id="memoryInput" placeholder="Ex. Préfère les réponses courtes…" maxlength="180" aria-label="Information à mémoriser"/><button class="secondary" type="submit">MÉMORISER</button></form><ul id="memoryList"></ul></section>
 <footer>JARVIS PERSONAL · VERSION 3 · GRATUIT<br><a href="../docs/INSTALL.md">Installation</a> · <a href="../docs/PRIVACY.md">Confidentialité</a></footer>
-</main><dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="section-head"><h3>CONFIGURATION DU CERVEAU</h3><button class="mini" value="cancel" aria-label="Fermer">×</button></div><p class="muted">Connecte une clé Gemini AI Studio pour activer les réponses IA. La clé reste dans le stockage local de ce navigateur et n’est jamais enregistrée dans GitHub.</p><label for="apiKey">Clé API Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"/><div class="settings-actions"><button type="button" class="secondary" id="saveKey">ENREGISTRER LA CLÉ</button><button type="button" class="secondary" id="removeKey">EFFACER</button></div><p class="muted">Attention : une clé utilisée dans une application web reste accessible au navigateur. Pour un usage public, il faut un serveur sécurisé. Vérifie les quotas gratuits et les conditions de Google.</p><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Créer une clé gratuite sur Google AI Studio ↗</a></form></dialog><script src="app.js"></script>
+</main><dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="section-head"><h3>CONFIGURATION DU CERVEAU</h3><button class="mini" value="cancel" aria-label="Fermer">×</button></div><p class="muted">Connecte une clé Gemini AI Studio pour activer les réponses IA. La clé reste dans le stockage local de ce navigateur et n’est jamais enregistrée dans GitHub.</p><label for="apiKey">Clé API Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"/><div class="settings-actions"><button type="button" class="secondary" id="saveKey">ENREGISTRER LA CLÉ</button><button type="button" class="secondary" id="removeKey">EFFACER</button></div><p class="muted">Attention : une clé utilisée dans une application web reste accessible au navigateur. Pour un usage public, il faut un serveur sécurisé. Vérifie les quotas gratuits et les conditions de Google.</p><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Créer une clé gratuite sur Google AI Studio ↗</a></form></dialog><script src="app.js?v=5"></script>
 </body></html>
