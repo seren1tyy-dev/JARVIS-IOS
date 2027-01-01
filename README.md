@@ -1,42 +1,36 @@
-# J.A.R.V.I.S. for iOS
+# J.A.R.V.I.S. — Personal AI for iPhone
 
-A free, privacy-conscious personal assistant starter project for iPhone, built around Apple Shortcuts and the apps already available on iOS.
+A free, installable web-app dashboard designed for iPhone, with a futuristic dark-blue interface, local memory, voice features where supported, and quick actions.
 
-> **Reality check:** iOS does not allow a third-party shortcut or web page to control every app or run an always-listening background agent. JARVIS uses user-triggered actions, supported URL schemes, Shortcuts, and explicit permissions. ChatGPT voice is opened for conversation; starting its microphone session automatically is not guaranteed.
+## Install
+See [the installation guide](docs/INSTALL.md). Once GitHub Pages is enabled, open:
+https://seren1tyy-dev.github.io/JARVIS-IOS/app/
 
-## What is included
+In Safari, choose **Share → Add to Home Screen**.
 
-- A dark blue command dashboard that can be added to the Home Screen.
-- A practical setup guide for Apple Shortcuts on iOS 26.
-- Safe, user-confirmed workflows for Spotify, Calendar, Reminders, Notes, weather and web search.
-- A privacy and permissions guide.
-- A roadmap for expanding the assistant without paid API keys.
+## Current features
+- Responsive standalone-style dashboard and app manifest.
+- Text command console with basic local commands.
+- Browser speech recognition and speech synthesis where supported.
+- Local browser memory for user-provided notes.
+- Quick links to Spotify, Calendar, Reminders, Notes, weather and search.
+- Offline app-shell cache after first successful load.
 
-## Quick start
+## Honest limitations
+This is a web app, not a native iOS app and not a system-level agent. It cannot control every iPhone feature, run an always-listening background assistant, or guarantee that every app URL scheme works. Voice recognition depends on browser support. The advanced AI button opens ChatGPT separately; it does not embed ChatGPT or sync its conversations with JARVIS.
 
-1. Open `app/index.html` in Safari (or enable GitHub Pages for this repository).
-2. Add the page to the Home Screen using Safari's Share menu → Add to Home Screen.
-3. Follow [the iOS Shortcuts setup guide](docs/SHORTCUTS.md).
-4. Create a shortcut named **JARVIS** and add it to Siri / the Home Screen.
-5. Review [privacy and limitations](docs/PRIVACY.md).
+No paid API key or backend is required for the current prototype. ChatGPT use remains subject to the user's plan and limits.
+
+## Privacy
+The JARVIS memory is stored in browser local storage on the device. Clearing website data may erase it. Do not store passwords, API keys, or highly sensitive information. See [PRIVACY.md](docs/PRIVACY.md).
+
+## Native actions
+For deeper iPhone integration, follow [the Shortcuts guide](docs/SHORTCUTS.md). iOS requires user approval and does not allow a web page to silently install shortcuts or gain unrestricted access.
 
 ## Project structure
+- `app/` — web app
+- `docs/` — install, shortcuts and privacy documentation
+- `shortcuts/` — shortcut blueprints
+- `.github/workflows/` — basic CI validation
 
-```
-app/             Home-screen dashboard (HTML/CSS/JS)
-docs/            Setup, workflows, privacy and troubleshooting
-shortcuts/       Shortcut recipes and action-by-action blueprints
-.github/         Issue templates and CI
-```
-
-## Free-by-design
-
-The project does not require an OpenAI API key, paid backend, server, or subscription. The ChatGPT app can be used separately for voice conversations, subject to the free plan's limits. Optional external services may have their own terms and limits.
-
-## Security
-
-Never put API keys, passwords, session cookies, or private tokens in this repository or in client-side JavaScript. JARVIS should ask before sending messages, deleting data, making purchases, or changing important settings.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+MIT License.
