@@ -4,22 +4,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505"><meta name="description" content="JARVIS — assistant personnel">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=5">
+<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main class="shell">
-<header><div class="brand"><span class="mark">J</span><div><h1>J.A.R.V.I.S.</h1><p>PERSONAL AI SYSTEM <span class="dot"></span> ONLINE</p></div></div><button class="mini" id="settings" aria-label="Paramètres IA">⚙</button></header>
-<section class="hero"><div class="orb" id="orb"><div class="orb-core">J</div></div><p class="eyebrow">PERSONAL COMMAND CENTER</p><h2 id="greeting">Bonjour.</h2><p class="sub" id="status">Tous les modules sont prêts.</p><div class="hero-actions"><button class="primary" id="voice">◉ PARLER À JARVIS</button><button class="secondary" id="chatgpt">CONFIGURER LE CERVEAU</button></div><small>Voix et commandes selon les capacités de Safari. Spotify s’ouvre directement.</small></section>
-<section class="assistant panel"><div class="section-head"><h3>CONVERSATION</h3><span id="voiceState">EN ATTENTE</span></div><div id="conversation" class="conversation" aria-live="polite"><p class="bubble jarvis">Bonjour. Je suis JARVIS. Que puis-je faire pour vous ?</p></div><form id="commandForm"><input id="command" autocomplete="off" placeholder="Écris une commande…" aria-label="Commande"/><button class="send" type="submit">➤</button></form></section>
-<section class="section"><div class="section-head"><h3>MODULES</h3><span>QUICK ACCESS</span></div><div class="grid">
-<button class="tile" data-action="spotify"><span class="glyph">♫</span><b>Musique</b><small>Spotify</small></button>
-<button class="tile" data-action="calendar"><span class="glyph">▦</span><b>Agenda</b><small>Calendrier</small></button>
-<button class="tile" data-action="reminders"><span class="glyph">✓</span><b>Rappels</b><small>Rappels iOS</small></button>
-<button class="tile" data-action="notes"><span class="glyph">▤</span><b>Notes</b><small>Notes locales JARVIS</small></button>
-<button class="tile" data-action="weather"><span class="glyph">☼</span><b>Météo</b><small>Prévisions web</small></button>
-<button class="tile" data-action="search"><span class="glyph">⌕</span><b>Recherche</b><small>Internet</small></button>
-</div></section>
-<section class="section panel memory"><div class="section-head"><h3>MÉMOIRE PERSONNELLE</h3><span id="memoryCount">0 ÉLÉMENT</span></div><p class="muted">Les informations ajoutées ici restent dans le stockage local de ce navigateur.</p><form id="memoryForm"><input id="memoryInput" placeholder="Ex. Préfère les réponses courtes…" maxlength="180" aria-label="Information à mémoriser"/><button class="secondary" type="submit">MÉMORISER</button></form><ul id="memoryList"></ul></section>
-<footer>JARVIS PERSONAL · VERSION 3 · GRATUIT<br><a href="../docs/INSTALL.md">Installation</a> · <a href="../docs/PRIVACY.md">Confidentialité</a></footer>
-</main><dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="section-head"><h3>CONFIGURATION DU CERVEAU</h3><button class="mini" value="cancel" aria-label="Fermer">×</button></div><p class="muted">Connecte une clé Gemini AI Studio pour activer les réponses IA. La clé reste dans le stockage local de ce navigateur et n’est jamais enregistrée dans GitHub.</p><label for="apiKey">Clé API Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"/><div class="settings-actions"><button type="button" class="secondary" id="saveKey">ENREGISTRER LA CLÉ</button><button type="button" class="secondary" id="removeKey">EFFACER</button></div><p class="muted">Attention : une clé utilisée dans une application web reste accessible au navigateur. Pour un usage public, il faut un serveur sécurisé. Vérifie les quotas gratuits et les conditions de Google.</p><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Créer une clé gratuite sur Google AI Studio ↗</a></form></dialog><script src="app.js?v=5"></script>
+<header><div class="brand"><span class="mark">J</span><div><h1>J.A.R.V.I.S.</h1><p>ASSISTANT PERSONNEL</p></div></div><button class="mini" id="settings" aria-label="Paramètres IA">⚙</button></header>
+<section class="hero">
+<div class="orb" id="orb"><div class="orb-core">J</div></div>
+<h2>Bonjour.</h2><p class="sub" id="status">Je suis à votre écoute.</p>
+<button class="primary" id="voice">◉ &nbsp; PARLER À JARVIS</button>
+<p class="voice-state" id="voiceState">TOUCHE POUR PARLER</p>
+</section>
+<div class="hidden-tools" aria-hidden="true">
+<div id="conversation"></div><form id="commandForm"><input id="command"></form>
+<form id="memoryForm"><input id="memoryInput"></form><ul id="memoryList"></ul><span id="memoryCount"></span>
+</div>
+</main>
+<dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="section-head"><h3>CONFIGURATION IA</h3><button class="mini" value="cancel" aria-label="Fermer">×</button></div><p class="muted">Ajoute ta clé Gemini pour activer le cerveau IA. Elle reste stockée sur cet appareil.</p><label for="apiKey">Clé API Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"/><div class="settings-actions"><button type="button" class="secondary" id="saveKey">ENREGISTRER</button><button type="button" class="secondary" id="removeKey">EFFACER</button></div><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Créer une clé sur Google AI Studio ↗</a></form></dialog>
+<script src="app.js?v=6"></script>
 </body></html>
