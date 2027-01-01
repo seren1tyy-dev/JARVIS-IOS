@@ -1,25 +1,20 @@
 # Raccourcis iOS pour JARVIS (iOS 26)
 
-## Mode vocal avec Siri — recommandé sur iPhone
+## Bouton vocal de JARVIS sur iPhone
 
-La page web ne peut pas écouter en permanence. Pour obtenir un fonctionnement proche du mode mains libres de Windows, crée un raccourci iOS nommé exactement **JARVIS** :
+Sur iPhone, la reconnaissance vocale intégrée au navigateur n'est pas disponible de façon fiable dans toutes les versions de Safari et dans les web apps installées. La version actuelle du bouton essaie l'API du navigateur lorsqu'elle existe ; sinon, elle lance automatiquement le raccourci iOS nommé exactement **JARVIS**.
 
-1. Ouvre l’app **Raccourcis** et touche **+**.
-2. Nomme le raccourci **JARVIS**.
-3. Ajoute l’action **Dicter du texte** (langue : Français ; arrêter l’écoute : après une pause).
-4. Ajoute l’action **Encoder le texte** si elle est disponible, en encodage URL / composant URL.
-5. Ajoute l’action **URL** et construis cette adresse :
-   `https://seren1tyy-dev.github.io/JARVIS-IOS/app/?say=` suivie du résultat de l’action d’encodage.
-6. Ajoute l’action **Ouvrir les URL**.
-7. Enregistre le raccourci.
+Crée ce raccourci une seule fois :
+1. Dans Raccourcis, crée un raccourci nommé **JARVIS**.
+2. Ajoute **Dicter du texte** (langue Français, arrêt après une pause).
+3. Ajoute **Encoder le texte** en encodage URL / composant URL.
+4. Ajoute **URL** avec cette adresse, suivie du résultat encodé :
+   `https://seren1tyy-dev.github.io/JARVIS-IOS/app/?say=`
+5. Ajoute **Ouvrir les URL** et enregistre.
 
-Ensuite, dis **« Dis Siri, JARVIS »**. Siri lance le raccourci, dicte ta demande, puis ouvre JARVIS avec le texte reconnu. JARVIS traite la commande : par exemple « ouvre Spotify ».
-
-Si l’action **Encoder le texte** n’apparaît pas, insère directement la variable de texte dicté après `?say=` dans l’action URL ; si la phrase contient des caractères spéciaux, l’encodage URL est préférable.
+Le bouton PARLER À JARVIS lance ce raccourci si l'API vocale du navigateur n'est pas disponible. Le raccourci dicte la phrase, puis ouvre la page avec le texte reconnu. Tu peux aussi dire **« Dis Siri, JARVIS »**.
 
 ## Autres raccourcis iOS
-
-JARVIS peut lancer les raccourcis suivants par leur nom exact via `shortcuts://run-shortcut?name=...` :
 
 | Nom | Actions conseillées |
 |---|---|
@@ -29,16 +24,12 @@ JARVIS peut lancer les raccourcis suivants par leur nom exact via `shortcuts://r
 | `JARVIS - Météo` | Obtenir la météo actuelle, puis Énoncer le texte |
 | `JARVIS - Recherche` | Demander une entrée, construire une URL Google avec la requête encodée, ouvrir l’URL |
 
-Spotify est lancé avec son schéma d’application `spotify://` ; aucun raccourci Spotify distinct n’est nécessaire.
-
-## Bouton vocal de la page
-
-Le bouton utilise `SpeechRecognition` / `webkitSpeechRecognition` si le navigateur les expose. Si cette API est absente, JARVIS indique de passer par Siri. La synthèse vocale utilise la voix française installée sur l’iPhone.
+Spotify est lancé avec son schéma d’application `spotify://`.
 
 ## Limites iOS
 
 - Une page web ne peut pas garder le micro ouvert en permanence ni écouter le mot « JARVIS » en arrière-plan.
-- Siri doit être activé et le raccourci doit être créé manuellement par l’utilisateur.
+- Siri doit être activé et le raccourci créé manuellement.
 - iOS peut demander une autorisation à la première exécution.
 - Les raccourcis ne donnent pas à une page web un accès illimité aux données de l’iPhone.
-- Les actions sensibles doivent demander confirmation.
+- Les actions sensibles peuvent demander confirmation.
