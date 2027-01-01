@@ -4,16 +4,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505"><meta name="description" content="JARVIS — assistant personnel">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=8">
+<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <main class="shell">
 <header><div class="brand"><span class="mark">J</span><div><h1>J.A.R.V.I.S.</h1><p>ASSISTANT PERSONNEL</p></div></div><button class="mini" id="settings" aria-label="Paramètres IA">⚙</button></header>
 <section class="hero">
-<div class="orb" id="orb"><div class="orb-core">J</div></div>
-<h2>Bonjour.</h2><p class="sub" id="status">Je suis à votre écoute.</p>
-<button class="primary" id="voice">◉ &nbsp; PARLER À JARVIS</button>
-<p class="voice-state" id="voiceState">TOUCHE POUR PARLER · OU « DIS SIRI, JARVIS »</p>
+<div class="orb" id="orb" role="img" aria-label="Noyau holographique JARVIS">
+  <div class="orb-aura"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
+  <div class="orb-circuit"></div><div class="orb-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="orb-core"><span>J</span></div>
+</div>
+<h2>Bonjour.</h2><p class="sub" id="status" role="status" aria-live="polite">Systèmes prêts. Appuie pour parler.</p>
+<button class="primary" id="voice" type="button">◉ &nbsp; PARLER À JARVIS</button>
+<p class="voice-state" id="voiceState">MICROPHONE · APPUI POUR PARLER</p>
 </section>
 <div class="hidden-tools" aria-hidden="true">
 <div id="conversation"></div><form id="commandForm"><input id="command"></form>
@@ -21,5 +25,5 @@
 </div>
 </main>
 <dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="section-head"><h3>CONFIGURATION IA</h3><button class="mini" value="cancel" aria-label="Fermer">×</button></div><p class="muted">Ajoute ta clé Gemini pour activer le cerveau IA. Elle reste stockée sur cet appareil.</p><label for="apiKey">Clé API Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"/><div class="settings-actions"><button type="button" class="secondary" id="saveKey">ENREGISTRER</button><button type="button" class="secondary" id="removeKey">EFFACER</button></div><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Créer une clé sur Google AI Studio ↗</a></form></dialog>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body></html>
