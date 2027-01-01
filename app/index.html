@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b16"><meta name="description" content="JARVIS — tableau de bord personnel pour iPhone">
+<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+<header><div class="brand"><span class="mark">J</span><div><h1>J.A.R.V.I.S.</h1><p>PERSONAL ASSISTANT <span class="dot"></span> LOCAL DASHBOARD</p></div></div><span class="status">SYSTEM READY</span></header>
+<section class="hero"><div class="orb"><div class="orb-core">J</div></div><p class="eyebrow">COMMAND CENTER</p><h2>Bonjour.</h2><p class="sub">Votre centre de commande personnel est prêt.</p><button class="primary" id="talk">OUVRIR CHATGPT VOICE <span>↗</span></button><small>La conversation vocale démarre dans l’application ChatGPT.</small></section>
+<section class="section"><div class="section-head"><h3>MODULES</h3><span>01 — 06</span></div><div class="grid">
+<button class="tile" data-action="spotify"><span class="glyph">♫</span><b>Musique</b><small>Spotify</small></button>
+<button class="tile" data-action="calendar"><span class="glyph">▦</span><b>Agenda</b><small>Calendrier</small></button>
+<button class="tile" data-action="reminders"><span class="glyph">✓</span><b>Rappels</b><small>Tâches</small></button>
+<button class="tile" data-action="notes"><span class="glyph">▤</span><b>Notes</b><small>Mémoire locale</small></button>
+<button class="tile" data-action="weather"><span class="glyph">☼</span><b>Météo</b><small>Prévisions web</small></button>
+<button class="tile" data-action="search"><span class="glyph">⌕</span><b>Recherche</b><small>Internet</small></button>
+</div></section>
+<section class="console"><div class="section-head"><h3>CONSOLE</h3><span>READY</span></div><p id="log" aria-live="polite">JARVIS initialisé. Sélectionnez un module.</p></section>
+<footer>JARVIS iOS · GRATUIT · CONTRÔLÉ PAR L’UTILISATEUR<br><a href="../docs/SHORTCUTS.md">Guide Raccourcis</a> · <a href="../docs/PRIVACY.md">Confidentialité</a></footer>
+</main><script src="app.js"></script>
+</body></html>
