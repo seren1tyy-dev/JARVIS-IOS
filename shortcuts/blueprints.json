@@ -1,0 +1,12 @@
+{
+  "project": "JARVIS-iOS",
+  "ios": "26",
+  "shortcuts": [
+    {"name":"JARVIS","purpose":"Main command menu","actions":["Choose from Menu","Run selected branch"]},
+    {"name":"JARVIS - Web Search","purpose":"Search with a user-entered query","actions":["Ask for Input (Text)","URL (Google search URL + encoded query)","Open URLs"]},
+    {"name":"JARVIS - Weather","purpose":"Read current weather","actions":["Get Current Weather","Show Result or Speak Text"]},
+    {"name":"JARVIS - Notes","purpose":"Create a note with explicit user input","actions":["Ask for Input (Text)","Create Note"]},
+    {"name":"JARVIS - Voice","purpose":"Start ChatGPT voice workflow","actions":["ChatGPT Speak to ChatGPT Voice action if available; otherwise Open App ChatGPT"]}
+  ],
+  "limitations": ["No always-on listening", "No unrestricted cross-app control", "Voice microphone auto-start is not guaranteed", "Some actions require user permission"]
+}
