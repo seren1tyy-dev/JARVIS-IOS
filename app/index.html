@@ -2,22 +2,24 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050b16"><meta name="description" content="JARVIS — tableau de bord personnel pour iPhone">
+<meta name="theme-color" content="#050b16"><meta name="description" content="JARVIS — assistant personnel">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="shell">
-<header><div class="brand"><span class="mark">J</span><div><h1>J.A.R.V.I.S.</h1><p>PERSONAL ASSISTANT <span class="dot"></span> LOCAL DASHBOARD</p></div></div><span class="status">SYSTEM READY</span></header>
-<section class="hero"><div class="orb"><div class="orb-core">J</div></div><p class="eyebrow">COMMAND CENTER</p><h2>Bonjour.</h2><p class="sub">Votre centre de commande personnel est prêt.</p><button class="primary" id="talk">OUVRIR CHATGPT VOICE <span>↗</span></button><small>La conversation vocale démarre dans l’application ChatGPT.</small></section>
-<section class="section"><div class="section-head"><h3>MODULES</h3><span>01 — 06</span></div><div class="grid">
+<header><div class="brand"><span class="mark">J</span><div><h1>J.A.R.V.I.S.</h1><p>PERSONAL AI SYSTEM <span class="dot"></span> ONLINE</p></div></div><button class="mini" id="settings" aria-label="Paramètres">⚙</button></header>
+<section class="hero"><div class="orb" id="orb"><div class="orb-core">J</div></div><p class="eyebrow">PERSONAL COMMAND CENTER</p><h2 id="greeting">Bonjour.</h2><p class="sub" id="status">Tous les modules sont prêts.</p><div class="hero-actions"><button class="primary" id="voice">◉ PARLER À JARVIS</button><button class="secondary" id="chatgpt">IA AVANCÉE ↗</button></div><small>La reconnaissance vocale dépend de la prise en charge du navigateur. L’IA avancée ouvre ChatGPT.</small></section>
+<section class="assistant panel"><div class="section-head"><h3>CONVERSATION</h3><span id="voiceState">EN ATTENTE</span></div><div id="conversation" class="conversation" aria-live="polite"><p class="bubble jarvis">Bonjour. Je suis JARVIS. Que puis-je faire pour vous ?</p></div><form id="commandForm"><input id="command" autocomplete="off" placeholder="Écris une commande…" aria-label="Commande"/><button class="send" type="submit">➤</button></form></section>
+<section class="section"><div class="section-head"><h3>MODULES</h3><span>QUICK ACCESS</span></div><div class="grid">
 <button class="tile" data-action="spotify"><span class="glyph">♫</span><b>Musique</b><small>Spotify</small></button>
 <button class="tile" data-action="calendar"><span class="glyph">▦</span><b>Agenda</b><small>Calendrier</small></button>
-<button class="tile" data-action="reminders"><span class="glyph">✓</span><b>Rappels</b><small>Tâches</small></button>
-<button class="tile" data-action="notes"><span class="glyph">▤</span><b>Notes</b><small>Mémoire locale</small></button>
+<button class="tile" data-action="reminders"><span class="glyph">✓</span><b>Rappels</b><small>Rappels iOS</small></button>
+<button class="tile" data-action="notes"><span class="glyph">▤</span><b>Notes</b><small>Notes locales JARVIS</small></button>
 <button class="tile" data-action="weather"><span class="glyph">☼</span><b>Météo</b><small>Prévisions web</small></button>
 <button class="tile" data-action="search"><span class="glyph">⌕</span><b>Recherche</b><small>Internet</small></button>
 </div></section>
-<section class="console"><div class="section-head"><h3>CONSOLE</h3><span>READY</span></div><p id="log" aria-live="polite">JARVIS initialisé. Sélectionnez un module.</p></section>
-<footer>JARVIS iOS · GRATUIT · CONTRÔLÉ PAR L’UTILISATEUR<br><a href="../docs/SHORTCUTS.md">Guide Raccourcis</a> · <a href="../docs/PRIVACY.md">Confidentialité</a></footer>
+<section class="section panel memory"><div class="section-head"><h3>MÉMOIRE PERSONNELLE</h3><span id="memoryCount">0 ÉLÉMENT</span></div><p class="muted">Les informations ajoutées ici restent dans le stockage local de ce navigateur.</p><form id="memoryForm"><input id="memoryInput" placeholder="Ex. Préfère les réponses courtes…" maxlength="180" aria-label="Information à mémoriser"/><button class="secondary" type="submit">MÉMORISER</button></form><ul id="memoryList"></ul></section>
+<footer>JARVIS PERSONAL · VERSION 2 · GRATUIT<br><a href="../docs/INSTALL.md">Installation</a> · <a href="../docs/PRIVACY.md">Confidentialité</a></footer>
 </main><script src="app.js"></script>
 </body></html>
