@@ -4,7 +4,7 @@ Crée ces raccourcis dans l'app **Raccourcis**. JARVIS les lance par leur nom av
 
 | Nom du raccourci | Actions conseillées |
 |---|---|
-| `JARVIS - Musique` | Ouvrir l’app Spotify ; ou action Lire/Pause si disponible |
+| Spotify | Ouverture directe via le lien officiel `https://open.spotify.com/` ; aucun raccourci à créer |
 | `JARVIS - Agenda` | Rechercher les événements du calendrier (aujourd’hui), puis afficher le résultat |
 | `JARVIS - Rappels` | Rechercher les rappels non terminés, puis afficher le résultat |
 | `JARVIS - Notes` | Demander une entrée, puis Créer une note |
