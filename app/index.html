@@ -2,33 +2,31 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050505"><meta name="description" content="JARVIS — assistant personnel">
+<meta name="theme-color" content="#050505"><meta name="description" content="JARVIS — assistant personnel intelligent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=11">
+<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <main class="shell">
-<header><div class="brand"><span class="mark">J</span><div><h1>J.A.R.V.I.S.</h1><p>ASSISTANT PERSONNEL</p></div></div><button class="mini" id="settings" aria-label="Paramètres IA">⚙</button></header>
+<header><div class="brand"><span class="mark">J</span><div><h1>J.A.R.V.I.S.</h1><p>PERSONAL AI · AUTONOMOUS AGENT</p></div></div><button class="mini" id="settings" aria-label="Paramètres IA">⚙</button></header>
 <section class="hero">
 <div class="orb" id="orb" role="img" aria-label="Noyau holographique JARVIS">
-  <div class="orb-aura"></div>
-  <div class="orb-grid"></div>
-  <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-ring ring-three"></div>
-  <div class="orb-circuit"></div><div class="orb-scan"></div>
-  <div class="orb-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="orb-core"><span>J</span><i class="core-flare"></i></div>
-  <div class="orb-label label-top">NEURAL CORE <span>•</span> ONLINE</div>
-  <div class="orb-label label-bottom">SYSTEM / 01 <span>—</span> READY</div>
+<div class="orb-aura"></div><div class="orb-grid"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-ring ring-three"></div><div class="orb-circuit"></div><div class="orb-scan"></div>
+<div class="orb-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="orb-core"><span>J</span><i class="core-flare"></i></div>
+<div class="orb-label label-top">NEURAL CORE <span>•</span> ONLINE</div><div class="orb-label label-bottom">AGENT / 02 <span>—</span> READY</div>
 </div>
-<h2>Bonjour.</h2><p class="sub" id="status" role="status" aria-live="polite">Systèmes prêts. Appuie pour parler.</p>
+<h2>Bonjour.</h2><p class="sub" id="status" role="status" aria-live="polite">Systèmes prêts. Dis-moi ce que tu veux faire.</p>
 <button class="primary" id="voice" type="button">◉ &nbsp; PARLER À JARVIS</button>
 <p class="voice-state" id="voiceState">MICROPHONE · APPUI POUR PARLER</p>
 </section>
-<div class="hidden-tools" aria-hidden="true">
-<div id="conversation"></div><form id="commandForm"><input id="command"></form>
-<form id="memoryForm"><input id="memoryInput"></form><ul id="memoryList"></ul><span id="memoryCount"></span>
-</div>
+<section class="command-panel" aria-label="Commandes JARVIS">
+<div class="panel-top"><span>CONSOLE DE COMMANDE</span><span class="online-dot">● EN LIGNE</span></div>
+<form id="commandForm" autocomplete="off"><input id="command" type="text" enterkeyhint="send" placeholder="Demande quelque chose à JARVIS…" aria-label="Commande pour JARVIS"><button id="send" type="submit" aria-label="Envoyer">➤</button></form>
+<div class="suggestions"><button type="button" data-prompt="Ouvre Spotify">Spotify</button><button type="button" data-prompt="Ouvre Plans">Plans</button><button type="button" data-prompt="Cherche les actualités tech du jour">Recherche web</button><button type="button" data-prompt="Quelle heure est-il ?">Heure</button></div>
+<div id="conversation" class="conversation" aria-live="polite"><p class="bubble jarvis welcome">Je suis prêt. Tu peux me parler ou écrire une commande.</p></div>
+</section>
+<div class="hidden-tools" aria-hidden="true"><form id="memoryForm"><input id="memoryInput"></form><ul id="memoryList"></ul><span id="memoryCount"></span></div>
 </main>
-<dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="section-head"><h3>CONFIGURATION IA</h3><button class="mini" value="cancel" aria-label="Fermer">×</button></div><p class="muted">Ajoute ta clé Gemini pour activer le cerveau IA. Elle reste stockée sur cet appareil.</p><label for="apiKey">Clé API Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"/><div class="settings-actions"><button type="button" class="secondary" id="saveKey">ENREGISTRER</button><button type="button" class="secondary" id="removeKey">EFFACER</button></div><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Créer une clé sur Google AI Studio ↗</a></form></dialog>
-<script src="app.js?v=11"></script>
+<dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="section-head"><h3>CONFIGURATION DU CERVEAU</h3><button class="mini" value="cancel" aria-label="Fermer">×</button></div><p class="muted">Ajoute ta clé Gemini pour activer la compréhension avancée et les actions. Elle est conservée localement dans ce navigateur.</p><label for="apiKey">Clé API Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"/><div class="settings-actions"><button type="button" class="secondary" id="saveKey">CONNECTER</button><button type="button" class="secondary" id="removeKey">EFFACER</button></div><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Créer une clé sur Google AI Studio ↗</a><p class="security-note">Sécurité : une clé utilisée dans une application web reste accessible au navigateur. Pour un usage public, il faudra déplacer l’API derrière un serveur sécurisé.</p></form></dialog>
+<script src="app.js?v=12"></script>
 </body></html>
