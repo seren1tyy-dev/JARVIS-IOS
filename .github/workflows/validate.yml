@@ -1,0 +1,35 @@
+name: Validate JARVIS
+on:
+  push:
+  pull_request:
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app/app.js
+          node --check app/dashboard.js
+          node --check app/agent.js
+          node --check app/sw.js
+      - name: Check required app assets and UI hooks
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const html = fs.readFileSync('app/index.html', 'utf8');
+          const sw = fs.readFileSync('app/sw.js', 'utf8');
+          const required = ['app.js?v=14', 'dashboard.js?v=1', 'agent.js?v=1', 'id="visionButton"', 'id="taskForm"', 'id="urlCheckForm"'];
+          for (const value of required) {
+            if (!html.includes(value)) throw new Error('Missing app integration: ' + value);
+          }
+          for (const value of ['./app.js?v=14', './dashboard.js?v=1', './agent.js?v=1']) {
+            if (!sw.includes(value)) throw new Error('Missing service-worker asset: ' + value);
+          }
+          console.log('JARVIS asset integration checks passed.');
+          NODE

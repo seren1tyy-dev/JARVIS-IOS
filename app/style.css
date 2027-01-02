@@ -205,3 +205,17 @@ body{overflow-x:hidden;overflow-y:auto}
 @media(max-width:390px){.action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.action-tile{padding:12px}.mission-heading{align-items:flex-start;flex-direction:column}.system-pill{align-self:flex-start}}
 @media(max-height:700px){.hero{top:auto;transform:none;scale:1}}
 @media(prefers-reduced-motion:reduce){.action-tile:active{transform:none}}
+
+/* JARVIS 4.0 — agent, vision and task center */
+.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.agent-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:13px;border:1px solid rgba(93,231,255,.16);border-radius:11px;background:linear-gradient(145deg,rgba(13,44,65,.72),rgba(3,16,29,.9));color:#d8f6ff;text-align:left}
+.agent-tile>span{font-size:22px;color:#67ddff}.agent-tile b{font-size:11px}.agent-tile small{font-size:9px;color:#7798aa}
+.vision-preview{display:flex;align-items:center;gap:9px;margin-top:10px;padding:9px;border:1px solid rgba(93,231,255,.16);border-radius:10px;background:rgba(2,12,22,.6)}
+.vision-preview[hidden]{display:none}.vision-preview img{width:58px;height:58px;object-fit:cover;border-radius:8px}
+.vision-preview>div{flex:1;min-width:0}.vision-preview strong,.vision-preview small{display:block}.vision-preview strong{font-size:10px}.vision-preview small{font-size:8px;color:#7898a9;margin-top:4px}
+.vision-preview button,.task-form button{border:1px solid rgba(93,231,255,.35);border-radius:8px;padding:9px;background:rgba(38,146,190,.18);color:#bcefff;font-size:9px;font-weight:800}
+.task-heading{margin-top:17px}.task-form{display:flex;gap:7px}.task-form input{min-width:0;flex:1;padding:11px;font-size:11px}.task-form button{width:42px;font-size:18px}
+.task-list{display:flex;flex-direction:column;gap:6px;margin-top:9px;max-height:230px;overflow:auto}
+.task-row{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid rgba(93,231,255,.1);border-radius:9px;background:rgba(2,12,22,.55)}
+.task-row input{width:16px;height:16px;accent-color:#5de7ff;flex:none}.task-row span{flex:1;min-width:0;color:#c6e7f1;font-size:10px;overflow-wrap:anywhere}.task-row.done span{text-decoration:line-through;opacity:.5}.task-row small{color:#7199ad;font-size:8px}
+@media(max-width:390px){.vision-preview{flex-wrap:wrap}.vision-preview button{margin-left:auto}}
