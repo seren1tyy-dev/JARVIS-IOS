@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505"><meta name="description" content="JARVIS — assistant personnel intelligent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=13">
+<title>J.A.R.V.I.S.</title><link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <main class="shell">
@@ -46,11 +46,12 @@
     <div id="vaultList" class="vault-list"><p class="vault-empty">Aucun souvenir enregistré pour le moment.</p></div>
     <div class="vault-footer"><button id="exportMemory" type="button">EXPORTER</button><button id="clearMemory" type="button">EFFACER LA MÉMOIRE</button></div>
   </div>
-  <div class="mission-footer"><span>SESSION LOCALE · iPHONE</span><button id="clearConversation" type="button">EFFACER LA CONVERSATION</button></div>
+  <section class="mission-section agent-zone" aria-label="Agent autonome"><div class="section-title"><h3>AGENT AUTONOME</h3><span>MISSIONS & VISION</span></div><div class="agent-grid"><button id="visionButton" class="agent-tile" type="button"><span>◉</span><b>Vision IA</b><small>Analyser une image</small></button><button id="notifyButton" class="agent-tile" type="button"><span>♧</span><b>Notifications</b><small id="notifyState">Autorisation requise</small></button></div><input id="visionInput" type="file" accept="image/*" capture="environment" hidden><div id="visionPreview" class="vision-preview" hidden><img id="visionImage" alt="Image à analyser"><div><strong>Image prête</strong><small>Elle sera envoyée à Gemini pour analyse.</small></div><button id="analyseVision" type="button">ANALYSER</button></div><div class="section-title task-heading"><h3>MISSIONS EN COURS</h3><span id="taskCount">0 TÂCHE</span></div><form id="taskForm" class="task-form"><input id="taskInput" maxlength="160" placeholder="Ajouter une mission…" aria-label="Nouvelle mission"><button type="submit">+</button></form><div id="taskList" class="task-list"><p class="vault-empty">Aucune mission pour le moment.</p></div><p class="memory-help">Les rappels visuels fonctionnent dans cette page. Les notifications système dépendent des autorisations et du support iOS.</p></section><div class="mission-footer"><span>SESSION LOCALE · iPHONE</span><button id="clearConversation" type="button">EFFACER LA CONVERSATION</button></div>
 </section>
 \n<div class="hidden-tools" aria-hidden="true"><form id="memoryForm"><input id="memoryInput"></form><ul id="memoryList"></ul><span id="memoryCount"></span></div>
 </main>
 <dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="section-head"><h3>CONFIGURATION DU CERVEAU</h3><button class="mini" value="cancel" aria-label="Fermer">×</button></div><p class="muted">Ajoute ta clé Gemini pour activer la compréhension avancée et les actions. Elle est conservée localement dans ce navigateur.</p><label for="apiKey">Clé API Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"/><div class="settings-actions"><button type="button" class="secondary" id="saveKey">CONNECTER</button><button type="button" class="secondary" id="removeKey">EFFACER</button></div><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Créer une clé sur Google AI Studio ↗</a><p class="security-note">Sécurité : une clé utilisée dans une application web reste accessible au navigateur. Pour un usage public, il faudra déplacer l’API derrière un serveur sécurisé.</p></form></dialog>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="dashboard.js?v=1"></script>
+<script src="agent.js?v=1"></script>
 </body></html>
