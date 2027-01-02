@@ -39,7 +39,8 @@ const APPS={
  facetime:{name:"FaceTime",urls:["facetime://"]},
  appstore:{name:"App Store",urls:["itms-apps://","https://apps.apple.com/"]},
  safari:{name:"Safari",urls:["https://www.apple.com/"]},
- settings:{name:"Réglages",urls:["App-prefs:"]},\n shortcuts:{name:"Raccourcis",urls:["shortcuts://"]}
+ settings:{name:"Réglages",urls:["App-prefs:"]},
+ shortcuts:{name:"Raccourcis",urls:["shortcuts://"]}
 };
 function launchApp(id){const app=APPS[id];if(!app)return {ok:false,message:"Je ne connais pas encore cette application."};try{log("J’essaie d’ouvrir "+app.name+"…");location.href=app.urls[0];return {ok:true,message:"Demande d’ouverture envoyée à iOS pour "+app.name+"."}}catch(e){return {ok:false,message:"iOS n’a pas autorisé l’ouverture de "+app.name+"."}}}
 function openSearch(q){location.href="https://www.google.com/search?q="+encodeURIComponent(q);return {ok:true,message:"Je lance une recherche sur : "+q}}
