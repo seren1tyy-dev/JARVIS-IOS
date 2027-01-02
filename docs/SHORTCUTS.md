@@ -1,35 +1,47 @@
-# Raccourcis iOS pour JARVIS (iOS 26)
+# Raccourcis iOS pour JARVIS 4.0
 
-## Bouton vocal de JARVIS sur iPhone
+## Dictée vocale de secours
 
-Sur iPhone, la reconnaissance vocale intégrée au navigateur n'est pas disponible de façon fiable dans toutes les versions de Safari et dans les web apps installées. La version actuelle du bouton essaie l'API du navigateur lorsqu'elle existe ; sinon, elle lance automatiquement le raccourci iOS nommé exactement **JARVIS**.
+Si la reconnaissance vocale Safari n'est pas disponible, le bouton **PARLER À JARVIS** lance un raccourci iOS nommé exactement `JARVIS`.
 
-Crée ce raccourci une seule fois :
-1. Dans Raccourcis, crée un raccourci nommé **JARVIS**.
-2. Ajoute **Dicter du texte** (langue Français, arrêt après une pause).
+Crée ce raccourci :
+
+1. Ouvre Raccourcis et crée un raccourci nommé `JARVIS`.
+2. Ajoute **Dicter du texte** (français, arrêt après une pause).
 3. Ajoute **Encoder le texte** en encodage URL / composant URL.
-4. Ajoute **URL** avec cette adresse, suivie du résultat encodé :
+4. Ajoute l'action **URL** avec cette adresse suivie du texte encodé :
    `https://seren1tyy-dev.github.io/JARVIS-IOS/app/?say=`
 5. Ajoute **Ouvrir les URL** et enregistre.
 
-Le bouton PARLER À JARVIS lance ce raccourci si l'API vocale du navigateur n'est pas disponible. Le raccourci dicte la phrase, puis ouvre la page avec le texte reconnu. Tu peux aussi dire **« Dis Siri, JARVIS »**.
+Quand le raccourci ouvre JARVIS avec le paramètre `say`, l'application envoie automatiquement la phrase à l'assistant.
 
-## Autres raccourcis iOS
+Tu peux aussi dire « Dis Siri, JARVIS » après avoir créé le raccourci.
 
-| Nom | Actions conseillées |
+## Maison / HomeKit
+
+JARVIS ne pilote pas HomeKit directement depuis Safari. Le bouton **Maison** ouvre l'application Raccourcis. Pour l'utiliser :
+
+1. Crée un raccourci, par exemple `JARVIS - Soirée`.
+2. Ajoute l'action Maison pour exécuter une scène ou contrôler un accessoire compatible.
+3. Vérifie manuellement le fonctionnement du raccourci dans Raccourcis.
+4. Lance-le depuis Raccourcis après que JARVIS a ouvert l'application.
+
+Ne donne pas à un raccourci plus d'autorisations que nécessaire.
+
+## Autres automatisations possibles
+
+| Raccourci | Actions conseillées |
 |---|---|
-| `JARVIS - Agenda` | Rechercher les événements du calendrier (aujourd’hui), puis afficher le résultat |
-| `JARVIS - Rappels` | Rechercher les rappels non terminés, puis afficher le résultat |
-| `JARVIS - Notes` | Demander une entrée, puis Créer une note |
-| `JARVIS - Météo` | Obtenir la météo actuelle, puis Énoncer le texte |
-| `JARVIS - Recherche` | Demander une entrée, construire une URL Google avec la requête encodée, ouvrir l’URL |
-
-Spotify est lancé avec son schéma d’application `spotify://`.
+| `JARVIS - Agenda` | Rechercher les événements du calendrier du jour |
+| `JARVIS - Rappels` | Rechercher les rappels non terminés |
+| `JARVIS - Notes` | Demander une entrée, puis créer une note |
+| `JARVIS - Météo` | Obtenir la météo actuelle |
+| `JARVIS - Recherche` | Demander une requête, encoder le texte, ouvrir une recherche |
 
 ## Limites iOS
 
-- Une page web ne peut pas garder le micro ouvert en permanence ni écouter le mot « JARVIS » en arrière-plan.
+- Une page web ne peut pas garder le micro ouvert en permanence ni écouter « JARVIS » en arrière-plan.
 - Siri doit être activé et le raccourci créé manuellement.
 - iOS peut demander une autorisation à la première exécution.
-- Les raccourcis ne donnent pas à une page web un accès illimité aux données de l’iPhone.
+- Une page web ne reçoit pas un accès illimité aux données de l'iPhone.
 - Les actions sensibles peuvent demander confirmation.
