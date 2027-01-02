@@ -1,10 +1,10 @@
 const $=s=>document.querySelector(s);
-const log=(msg,who="jarvis")=>{const p=document.createElement("p");p.className="bubble "+who;p.textContent=msg;$("#conversation")?.append(p);$("#conversation")?.scrollTo({top:$("#conversation").scrollHeight,behavior:"smooth"})};
-const setMode=(mode,status,detail)=>{const orb=$("#orb"),state=$("#voiceState"),line=$("#status");if(orb){orb.classList.remove("listening","thinking","speaking");if(mode&&mode!=="idle")orb.classList.add(mode);orb.dataset.mode=mode||"idle"}if(line&&status)line.textContent=status;if(state&&detail)state.textContent=detail};
+const log=(msg,who="jarvis")=>{const p=document.createElement("p");p.className="bubble "+who;p.textContent=msg;$("#conversation")?.append(p);$("#conversation")?.scrollTo({top:$("#conversation").scrollHeight,behavior:"smooth"});window.dispatchEvent(new CustomEvent("jarvis:log",{detail:{message:String(msg),who}}))};
+const setMode=(mode,status,detail)=>{const orb=$("#orb"),state=$("#voiceState"),line=$("#status");if(orb){orb.classList.remove("listening","thinking","speaking");if(mode&&mode!=="idle")orb.classList.add(mode);orb.dataset.mode=mode||"idle"}if(line&&status)line.textContent=status;if(state&&detail)state.textContent=detail;window.dispatchEvent(new CustomEvent("jarvis:status",{detail:{mode:mode||"idle",status:status||"",detail:detail||""}}))};
 const say=t=>{if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=1;u.pitch=.95;u.onstart=()=>setMode("speaking","Je te réponds…","JARVIS · RÉPONSE VOCALE");u.onend=()=>setMode("idle","Systèmes prêts. Que puis-je faire ?","JARVIS · EN ATTENTE");speechSynthesis.speak(u)}catch(e){setMode("idle","Réponse affichée. Synthèse vocale indisponible.","PRÊT")}};
 const memKey="jarvis.memory.v4",keyName="jarvis.gemini.key";let memories=[];try{memories=JSON.parse(localStorage.getItem(memKey)||localStorage.getItem("jarvis.memory.v3")||"[]");if(!Array.isArray(memories))memories=[]}catch{memories=[]}let history=[],busy=false;
 function drawMemory(){$("#memoryList")?.replaceChildren();memories.forEach(m=>{const li=document.createElement("li");li.textContent=m;$("#memoryList")?.append(li)});if($("#memoryCount"))$("#memoryCount").textContent=memories.length+" souvenir"+(memories.length>1?"s":"")}
-function saveMemory(){localStorage.setItem(memKey,JSON.stringify(memories));drawMemory()}drawMemory();
+function saveMemory(){localStorage.setItem(memKey,JSON.stringify(memories));drawMemory();window.dispatchEvent(new CustomEvent("jarvis:memory",{detail:{count:memories.length}}))}drawMemory();
 const apiKey=()=>localStorage.getItem(keyName)||"";
 $("#settings")?.addEventListener("click",()=>{$("#apiKey").value=apiKey();$("#settingsDialog").showModal()});
 $("#saveKey")?.addEventListener("click",()=>{const v=$("#apiKey").value.trim();if(!v){log("Ajoute d’abord ta clé Gemini.");return}localStorage.setItem(keyName,v);$("#settingsDialog").close();log("Cerveau IA connecté sur cet appareil.")});
@@ -68,3 +68,8 @@ if(SR){try{rec=new SR();rec.lang="fr-FR";rec.interimResults=false;rec.continuous
 $("#voice")?.addEventListener("click",()=>{if(!rec){setMode("idle","La reconnaissance vocale n’est pas prise en charge ici. Utilise le champ de commande.","VOIX NON DISPONIBLE");return}if(listening){try{rec.stop()}catch{}return}try{startVoiceMeter();rec.start();setMode("listening","Activation du microphone…","OUVERTURE DU MICRO")}catch(e){stopVoiceMeter();setMode("idle","Le navigateur a refusé le démarrage du micro. Réessaie.","MICRO INDISPONIBLE")}});
 window.addEventListener("pagehide",stopVoiceMeter);
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{}));
+
+function removeMemory(index){if(!Number.isInteger(index)||index<0||index>=memories.length)return false;memories.splice(index,1);saveMemory();return true}
+function clearMemories(){memories=[];saveMemory();return true}
+function clearHistory(){history=[];return true}
+window.JARVIS_API=Object.freeze({respond,remember,getMemories:()=>memories.slice(),removeMemory,clearMemories,clearHistory,hasKey:()=>Boolean(apiKey())});

@@ -163,3 +163,45 @@ a{font-size:12px;color:#70dcff;text-decoration:none}
 @media(max-height:760px){.hero{top:39%;transform:translate(-50%,-50%) scale(.78)}.command-panel{margin-top:calc(100svh - 255px)}}
 @media(max-height:650px){.hero{top:35%;transform:translate(-50%,-50%) scale(.68)}.command-panel{margin-top:calc(100svh - 230px)}}
 @media(min-height:900px){.command-panel{margin-top:calc(100svh - 300px)}}
+
+/* JARVIS 3.0 — scrollable mission-control layout */
+body{overflow-x:hidden;overflow-y:auto}
+.shell{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.hero{position:relative;top:auto;left:auto;transform:none;width:100%;margin:36px auto 22px}
+.command-panel{margin:0 auto;width:100%}
+.mission-control{position:relative;z-index:2;width:min(100%,520px);margin:14px auto 0;padding:16px;border:1px solid rgba(93,231,255,.17);border-radius:16px;background:linear-gradient(145deg,rgba(7,24,39,.88),rgba(3,12,23,.94));box-shadow:0 12px 40px rgba(0,0,0,.2);backdrop-filter:blur(16px)}
+.mission-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow,.telemetry-label,.section-title span,.mission-footer{font-size:8px;letter-spacing:1.35px;color:#7199ad;font-weight:700}
+.mission-heading h2{font-size:19px;margin:5px 0 0}
+.system-pill{white-space:nowrap;font-size:8px;letter-spacing:.7px;color:#76e8bd;border:1px solid rgba(91,231,184,.22);background:rgba(38,150,111,.08);border-radius:20px;padding:7px 9px}
+.telemetry-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.telemetry-card{min-width:0;padding:13px;border:1px solid rgba(93,231,255,.12);border-radius:12px;background:rgba(3,14,25,.72)}
+.telemetry-card strong{display:block;font-size:23px;letter-spacing:.5px;color:#e3faff;margin:8px 0 3px}
+.telemetry-card small{display:block;color:#7798aa;font-size:10px;overflow-wrap:anywhere}
+#brainState{font-size:15px;color:#ffcf79}
+.mission-section{margin-top:19px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.section-title h3{margin:0;font-size:10px;letter-spacing:1.4px;color:#c5eaf5}
+.action-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.action-tile{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px 8px;border:1px solid rgba(93,231,255,.13);border-radius:11px;background:linear-gradient(145deg,rgba(13,44,65,.72),rgba(3,16,29,.9));color:#d8f6ff;text-align:left}
+.action-tile:active{transform:scale(.97);border-color:rgba(93,231,255,.5)}
+.action-icon{font-size:21px;color:#67ddff;line-height:1.2}
+.action-tile b{font-size:10px}
+.action-tile small{font-size:8px;color:#7798aa;line-height:1.2}
+.memory-help{margin:0 0 10px;color:#819dad;font-size:10px;line-height:1.5}
+.vault-form{display:flex;gap:7px}
+.vault-form input{min-width:0;flex:1;padding:11px;font-size:11px}
+.vault-form button{border:1px solid rgba(93,231,255,.35);border-radius:9px;padding:0 12px;background:rgba(38,146,190,.18);color:#bcefff;font-size:9px;font-weight:800;letter-spacing:.7px}
+.vault-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:210px;overflow:auto}
+.vault-item{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid rgba(93,231,255,.1);border-radius:9px;background:rgba(2,12,22,.55)}
+.vault-item span{flex:1;min-width:0;font-size:10px;line-height:1.4;color:#c6e7f1;overflow-wrap:anywhere}
+.vault-item button{flex:none;border:0;background:transparent;color:#7e9aaa;font-size:15px;padding:2px 5px}
+.vault-empty{margin:2px 0;color:#6e899a;font-size:10px}
+.vault-footer,.mission-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.vault-footer button,.mission-footer button{border:0;background:transparent;color:#7eb9ce;font-size:8px;letter-spacing:.7px;padding:6px 0}
+.vault-footer #clearMemory{color:#d28a91}
+.mission-footer{border-top:1px solid rgba(93,231,255,.1);padding-top:12px}
+#clearConversation{color:#8bb4c5}
+@media(max-width:390px){.action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.action-tile{padding:12px}.mission-heading{align-items:flex-start;flex-direction:column}.system-pill{align-self:flex-start}}
+@media(max-height:700px){.hero{top:auto;transform:none;scale:1}}
+@media(prefers-reduced-motion:reduce){.action-tile:active{transform:none}}
