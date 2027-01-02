@@ -1,0 +1,15 @@
+(()=>{"use strict";
+const $=s=>document.querySelector(s);
+const clock=()=>{const now=new Date();$("#localClock").textContent=now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});$("#localDate").textContent=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})};
+clock();setInterval(clock,15000);
+function refreshBrain(){const connected=window.JARVIS_API?.hasKey();$("#brainState").textContent=connected?"CONNECTÉ":"HORS LIGNE";$("#brainHint").textContent=connected?"Gemini prêt à répondre":"Ajoute ta clé dans les paramètres ⚙";$("#brainState").style.color=connected?"#76e8bd":"#ffcf79"}
+function renderMemory(){const api=window.JARVIS_API;if(!api)return;const items=api.getMemories();$("#memoryTotal").textContent=items.length+" SOUVENIR"+(items.length>1?"S":"");const list=$("#vaultList");list.replaceChildren();if(!items.length){const empty=document.createElement("p");empty.className="vault-empty";empty.textContent="Aucun souvenir enregistré pour le moment.";list.append(empty);return}items.forEach((value,index)=>{const row=document.createElement("div");row.className="vault-item";const span=document.createElement("span");span.textContent=value;const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Supprimer ce souvenir");del.addEventListener("click",()=>{api.removeMemory(index);renderMemory()});row.append(span,del);list.append(row)})}
+document.querySelectorAll("[data-jarvis-prompt]").forEach(button=>button.addEventListener("click",()=>window.JARVIS_API?.respond(button.dataset.jarvisPrompt)));
+$("#vaultForm").addEventListener("submit",event=>{event.preventDefault();const input=$("#vaultInput"),value=input.value.trim();if(!value)return;const result=window.JARVIS_API?.remember(value);if(result?.ok){input.value="";renderMemory()}});
+$("#clearMemory").addEventListener("click",()=>{const api=window.JARVIS_API;if(!api?.getMemories().length)return;if(confirm("Effacer tous les souvenirs enregistrés sur cet appareil ?")){api.clearMemories();renderMemory()}});
+$("#exportMemory").addEventListener("click",()=>{const items=window.JARVIS_API?.getMemories()||[];const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),memories:items},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="jarvis-memory-export.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("#clearConversation").addEventListener("click",()=>{const area=$("#conversation");if(area)area.replaceChildren();const p=document.createElement("p");p.className="bubble jarvis welcome";p.textContent="Conversation effacée. Je suis prêt pour une nouvelle session.";area?.append(p)});
+window.addEventListener("jarvis:memory",renderMemory);window.addEventListener("jarvis:status",refreshBrain);
+$("#saveKey")?.addEventListener("click",()=>setTimeout(refreshBrain,0));$("#removeKey")?.addEventListener("click",()=>setTimeout(refreshBrain,0));
+renderMemory();refreshBrain();
+})();
