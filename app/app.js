@@ -39,7 +39,7 @@ const APPS={
  facetime:{name:"FaceTime",urls:["facetime://"]},
  appstore:{name:"App Store",urls:["itms-apps://","https://apps.apple.com/"]},
  safari:{name:"Safari",urls:["https://www.apple.com/"]},
- settings:{name:"Réglages",urls:["App-prefs:"]}
+ settings:{name:"Réglages",urls:["App-prefs:"]},\n shortcuts:{name:"Raccourcis",urls:["shortcuts://"]}
 };
 function launchApp(id){const app=APPS[id];if(!app)return {ok:false,message:"Je ne connais pas encore cette application."};try{log("J’essaie d’ouvrir "+app.name+"…");location.href=app.urls[0];return {ok:true,message:"Demande d’ouverture envoyée à iOS pour "+app.name+"."}}catch(e){return {ok:false,message:"iOS n’a pas autorisé l’ouverture de "+app.name+"."}}}
 function openSearch(q){location.href="https://www.google.com/search?q="+encodeURIComponent(q);return {ok:true,message:"Je lance une recherche sur : "+q}}
@@ -83,4 +83,4 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addE
 function removeMemory(index){if(!Number.isInteger(index)||index<0||index>=memories.length)return false;memories.splice(index,1);saveMemory();return true}
 function clearMemories(){memories=[];saveMemory();return true}
 function clearHistory(){history=[];return true}
-window.JARVIS_API=Object.freeze({respond,remember,getMemories:()=>memories.slice(),removeMemory,clearMemories,clearHistory,hasKey:()=>Boolean(apiKey()),analyzeImage,addTask,finishTask,getTasks:()=>tasks.map(t=>({...t})),getOpenTasks:()=>tasks.filter(t=>!t.done).map(t=>({...t}))});
+window.JARVIS_API=Object.freeze({respond,remember,getMemories:()=>memories.slice(),removeMemory,clearMemories,clearHistory,hasKey:()=>Boolean(apiKey()),analyzeImage,addTask,finishTask,getTasks:()=>tasks.map(t=>({...t})),getOpenTasks:()=>tasks.filter(t=>!t.done).map(t=>({...t})),checkUrl:inspectUrl});
