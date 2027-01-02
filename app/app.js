@@ -71,4 +71,5 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addE
 
 function removeMemory(index){if(!Number.isInteger(index)||index<0||index>=memories.length)return false;memories.splice(index,1);saveMemory();return true}
 function clearMemories(){memories=[];saveMemory();return true}
-window.JARVIS_API=Object.freeze({respond,remember,getMemories:()=>memories.slice(),removeMemory,clearMemories,hasKey:()=>Boolean(apiKey())});
+function clearHistory(){history=[];return true}
+window.JARVIS_API=Object.freeze({respond,remember,getMemories:()=>memories.slice(),removeMemory,clearMemories,clearHistory,hasKey:()=>Boolean(apiKey())});
