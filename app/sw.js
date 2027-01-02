@@ -1,4 +1,4 @@
-const CACHE="jarvis-shell-v14";
+const CACHE="jarvis-shell-v15";
 const FILES=["./","./index.html","./style.css?v=14","./app.js?v=14","./agent.js?v=1","./dashboard.js?v=1","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
